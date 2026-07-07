@@ -13,15 +13,18 @@
     // On stocke l'URL de destination ici
     const destinationUrl = "https://instagram.com/arthur_.grg";
 
-    // 1. Définition du timer de secours (si AdBlock bloque Google Analytics)
+    // 1. Timer ultra-court (500ms) pour pas faire poireauter si AdBlock ou lag réseau
     const fallbackTimer = setTimeout(function() {
       window.location.href = destinationUrl;
-    }, 2500);
+    }, 500);
 
-    // 2. Configuration pour inclure la redirection après l'envoi des données
-    gtag('config', 'G-CDBTZ8B3CX', {
+    // 2. Configuration : on bloque le page_view auto pour le contrôler
+    gtag('config', 'G-CDBTZ8B3CX', { 'send_page_view': false });
+
+    // 3. Envoi du page_view avec le cheat code "beacon" pour un envoi background immédiat
+    gtag('event', 'page_view', {
+      'transport_type': 'beacon',
       'event_callback': function() {
-        // On annule le timer de secours car le tracking a fonctionné
         clearTimeout(fallbackTimer); 
         window.location.href = destinationUrl;
       }
@@ -36,12 +39,14 @@
       height: 100vh;
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: #f0f0f0;
+      /* Background sombre */
+      background-color: #121212;
     }
     #loading-text {
       font-size: 24px;
       font-weight: bold;
-      color: #333;
+      /* Texte clair pour le contraste */
+      color: #e0e0e0;
     }
   </style>
 </head>
